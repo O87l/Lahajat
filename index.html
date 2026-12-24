@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>لهجات العرب — تعلّم لهجة كل بلد عربي</title>
+<meta name="description" content="موقع سهل لتعلّم لهجات البلدان العربية ومناطقها: عبارات يومية، نطق صوتي، مقارنة بين اللهجات واختبار سريع." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f4; --surface:#ffffff; --surface2:#e8f0ec;
+  --ink:#10201b; --muted:#5a6d66; --line:#d7e2dc;
+  --teal:#0b6e5d; --teal-deep:#07473c; --teal-soft:#dff0ea;
+  --amber:#c2690a; --amber-soft:#fbeed7; --coral:#d84e26;
+  --shadow:0 10px 30px rgba(7,71,60,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1412; --surface:#15201d; --surface2:#1c2a26;
+    --ink:#eef5f1; --muted:#a7bab2; --line:#2a3a35;
+    --teal:#35c39c; --teal-deep:#0d3a31; --teal-soft:#173a31;
+    --amber:#f0a94e; --amber-soft:#3a2c16; --coral:#ff8a63;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:17px; line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.display{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;line-height:1.25}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+/* sticky nav */
+nav.tabs{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.tabs-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:8px}
+.tab{
+  flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--surface);font-weight:700;font-size:1.02rem;padding:8px 6px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.tab svg{width:20px;height:20px;flex:none}
+.tab[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-pressed="true"]{color:#06231c}}
+
+/* hero */
+.hero{
+  margin-top:18px;border-radius:26px;padding:34px 26px 28px;color:#fff;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 88% -10%,rgba(240,169,78,.45),transparent 42%),
+    radial-gradient(circle at -5% 110%,rgba(53,195,156,.5),transparent 45%),
+    linear-gradient(135deg,#07473c,#0b6e5d 70%);
+  box-shadow:var(--shadow);
+}
+.hero h1{margin:0;font-size:clamp(2rem,6.5vw,3.4rem);font-weight:900}
+.hero h1 .q{color:#f6c177}
+.hero p{margin:10px 0 0;font-size:clamp(1.02rem,2.6vw,1.2rem);color:#dff0ea;max-width:36em}
+.wordcloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.wordcloud span{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  padding:5px 14px;border-radius:999px;font-weight:600;font-size:.98rem;
+}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.stats b{font-family:"Cairo",sans-serif;font-size:1.5rem;display:block;line-height:1.1}
+.stats small{color:#bfe0d4;font-size:.9rem}
+
+/* search + filters */
+.searchbox{margin:22px 0 12px;position:relative}
+.searchbox svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--muted);pointer-events:none}
+.searchbox input{
+  width:100%;min-height:56px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem;
+  padding:12px 48px 12px 16px;
+}
+.searchbox input::placeholder{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.chip{
+  min-height:42px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:600;font-size:.97rem;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+h2.section{font-size:1.55rem;margin:26px 0 4px;font-weight:800}
+p.lead{color:var(--muted);margin:0 0 18px}
+
+/* country grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+@media (max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.country{
+  text-align:start;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:20px;padding:18px;min-height:150px;display:flex;flex-direction:column;gap:4px;
+  transition:border-color .15s,transform .15s;
+}
+.country:hover{border-color:var(--teal);transform:translateY(-2px)}
+.country .flag{font-size:2.3rem;line-height:1}
+.country .name{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.3rem}
+.country .meta{color:var(--muted);font-size:.93rem}
+.country .sample{margin-top:auto;padding-top:10px;color:var(--teal);font-weight:700;font-size:1.02rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 10px;font-size:1.05rem}
+
+/* detail */
+.back{
+  min-height:46px;border:1.5px solid var(--line);background:var(--surface);
+  border-radius:13px;padding:8px 18px;font-weight:700;margin:20px 0 6px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.detail-head{display:flex;align-items:center;gap:16px;margin:8px 0 4px;flex-wrap:wrap}
+.detail-head .flag{font-size:3.4rem;line-height:1}
+.detail-head h2{margin:0;font-size:2.1rem;font-weight:900}
+.detail-head p{margin:0;color:var(--muted)}
+.dialects{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.dialect{
+  text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;
+  padding:20px;display:flex;flex-direction:column;gap:6px;min-height:170px;
+  transition:border-color .15s,transform .15s;
+}
+.dialect:hover{border-color:var(--teal);transform:translateY(-2px)}
+.dialect .dname{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.35rem}
+.dialect .area{color:var(--amber);font-weight:700;font-size:.95rem}
+.dialect .note{color:var(--muted);font-size:.98rem}
+.dialect .go{margin-top:auto;color:var(--teal);font-weight:700;padding-top:8px}
+
+/* phrases */
+.phrases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.phrase{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.phrase .kind{color:var(--muted);font-size:.92rem;font-weight:600}
+.phrase .text{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.65rem;margin:4px 0 2px;line-height:1.4}
+.phrase .mean{color:var(--muted)}
+.phrase.special{background:var(--amber-soft);border-color:transparent}
+.phrase.special .kind{color:var(--amber)}
+.actions{display:flex;gap:8px;margin-top:14px}
+.act{
+  min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700;display:inline-flex;align-items:center;gap:7px;font-size:.97rem;
+}
+.act svg{width:18px;height:18px}
+.act.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.act.primary{color:#06231c}}
+.act.done{border-color:var(--teal);color:var(--teal)}
+
+/* phrase of the day */
+.potd{
+  margin-top:30px;background:var(--teal-soft);border-radius:22px;padding:24px;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+}
+.potd .lbl{font-weight:700;color:var(--teal);font-size:.95rem}
+.potd .big{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.35}
+.potd .sub{color:var(--muted)}
+
+/* compare */
+.compare-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cmp{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;
+  display:flex;align-items:center;gap:12px;text-align:start;width:100%;
+}
+.cmp .flag{font-size:1.9rem;line-height:1}
+.cmp .cname{color:var(--muted);font-size:.9rem;font-weight:600}
+.cmp .ctext{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.4}
+.cmp .spk{margin-inline-start:auto;color:var(--teal);flex:none;display:flex}
+.cmp .spk svg{width:22px;height:22px}
+
+/* quiz */
+.quiz-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:26px;max-width:680px;margin:0 auto}
+.progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.quiz-q{font-size:1.15rem;margin:0 0 6px}
+.quiz-word{font-family:"Cairo",sans-serif;font-weight:900;font-size:2.4rem;line-height:1.35;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{
+  min-height:56px;text-align:start;padding:12px 18px;border-radius:15px;
+  border:1.5px solid var(--line);background:var(--bg);font-size:1.08rem;font-weight:600;
+}
+.opt.right{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.opt.wrong{background:#fbe3da;border-color:var(--coral);color:var(--coral)}
+@media (prefers-color-scheme:dark){.opt.wrong{background:#3d2016}}
+.opt:disabled{cursor:default;opacity:.92}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--muted)}
+.big-btn{
+  min-height:54px;padding:12px 30px;border-radius:15px;border:none;
+  background:var(--teal);color:#fff;font-weight:800;font-size:1.08rem;font-family:"Cairo",sans-serif;
+}
+@media (prefers-color-scheme:dark){.big-btn{color:#06231c}}
+.result{text-align:center;padding:10px 0}
+.result .big{font-family:"Cairo",sans-serif;font-weight:900;font-size:2.6rem}
+.result p{color:var(--muted);font-size:1.08rem}
+
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.95rem;text-align:center}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="tabs" aria-label="أقسام الموقع">
+  <div class="tabs-inner">
+    <button class="tab" data-view="home" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      البلدان
+    </button>
+    <button class="tab" data-view="compare" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+      قارن
+    </button>
+    <button class="tab" data-view="quiz" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+      اختبار
+    </button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== HOME / COUNTRIES ===== -->
+  <section id="view-home">
+    <div id="home-main">
+      <header class="hero">
+        <h1>شلونك؟ إزيّك؟ لاباس<span class="q">؟</span></h1>
+        <p>نفس السؤال… ولكل بلد عربي طريقته. اختر بلدًا، ثم منطقة، وتعلّم عباراتها اليومية واسمع نطقها. ببساطة، وبدون دروس مملة.</p>
+        <div class="wordcloud" aria-hidden="true">
+          <span>واش راك؟</span><span>شحالك؟</span><span>كيفك؟</span><span>شن حالك؟</span><span>كيداير؟</span><span>أخبارك شنو؟</span>
+        </div>
+        <div class="stats">
+          <div><b id="stat-countries">٢٢</b><small>بلدًا عربيًا</small></div>
+          <div><b id="stat-dialects">٦٦</b><small>لهجة ومنطقة</small></div>
+          <div><b id="stat-phrases">٣٣٠</b><small>عبارة يومية</small></div>
+        </div>
+      </header>
+
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="ابحث عن بلد، لهجة، أو كلمة… مثل: بغدادية أو وايد" aria-label="بحث">
+      </div>
+      <div class="chips" id="region-chips" role="group" aria-label="تصفية حسب المنطقة"></div>
+
+      <h2 class="section">اختر بلدًا</h2>
+      <p class="lead">كل بلد فيه أكثر من لهجة — ادخل واختر المنطقة التي تريدها.</p>
+      <div class="grid" id="country-grid"></div>
+
+      <div class="potd" id="potd"></div>
+    </div>
+
+    <div id="home-detail" class="hidden"></div>
+  </section>
+
+  <!-- ===== COMPARE ===== -->
+  <section id="view-compare" class="hidden">
+    <h2 class="section">نفس الجملة… بكل اللهجات</h2>
+    <p class="lead">اختر ما تريد قوله، وشاهد كيف يُقال في كل بلد. اضغط أي بطاقة لسماعها.</p>
+    <div class="chips" id="compare-chips" role="group" aria-label="اختر العبارة"></div>
+    <div class="compare-list" id="compare-list"></div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="view-quiz" class="hidden">
+    <h2 class="section">اختبار سريع</h2>
+    <p class="lead">خمسة أسئلة من كلمات اللهجات. كم ستعرف منها؟</p>
+    <div class="quiz-card" id="quiz-card"></div>
+  </section>
+
+  <footer>
+    اللهجات تتغيّر من مدينة إلى مدينة، وحتى من حيّ إلى حيّ — العبارات هنا للتعارف اليومي والبداية، وأهل كل منطقة هم المرجع الأول.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* dialect: [name, area, hello, how, thanks, bye, word, wordMeaning, note] */
+var REGIONS = ["الكل","الخليج","الشام","العراق واليمن","مصر والسودان","المغرب العربي","القرن الأفريقي والقمر"];
+var PHRASE_KINDS = [
+  {key:2,label:"التحية",meaning:"مرحبًا / أهلًا"},
+  {key:3,label:"السؤال عن الحال",meaning:"كيف حالك؟"},
+  {key:4,label:"الشكر",meaning:"شكرًا لك"},
+  {key:5,label:"الوداع",meaning:"إلى اللقاء"},
+  {key:6,label:"كلمة من عندهم",meaning:""}
+];
+var COUNTRIES = [
+{name:"العراق",flag:"🇮🇶",region:"العراق واليمن",dialects:[
+["البغدادية","بغداد والوسط","هلا والله","شلونك؟","مشكور","الله ويّاك","هواية","كثيرًا","أشهر لهجات العراق، وفيها حروف مثل چ وگ: «چان» أي كان."],
+["الموصلية","الموصل والشمال","هلا بيك","اشلونك؟","ممنون","مع السلامة","اشقد","كم؟","تقلب الراء غينًا أحيانًا: «كثيغ» أي كثير، ولها نغمة مميزة."],
+["البصرية والجنوبية","البصرة والجنوب","هلا بيك يا بعد روحي","شلونك يابه؟","مشكور","في أمان الله","چا","إذن / فـ…","دافئة وكثيرة الترحيب، وكلمة «چا» تفتح نصف الجمل."]]},
+{name:"السعودية",flag:"🇸🇦",region:"الخليج",dialects:[
+["النجدية","الرياض ونجد","يا هلا","وشلونك؟","مشكور","مع السلامة","واجد","كثير","لهجة العاصمة، واضحة وقريبة من لهجات الخليج."],
+["الحجازية","جدة ومكة والمدينة","أهلًا وسهلًا","إيش أخبارك؟","شكرًا","مع السلامة","مرّة","جدًّا — «حلو مرّة»","ناعمة وسريعة، و«إيش» فيها بدل «ماذا»."],
+["الجنوبية","عسير وجازان","مرحبًا ألف","علومك؟","بيّض الله وجهك","في أمان الله","أبشر","حاضر، تمّ طلبك","«علومك» سؤال عن الأخبار، والترحيب فيها مبالغ بحب."]]},
+{name:"مصر",flag:"🇪🇬",region:"مصر والسودان",dialects:[
+["القاهرية","القاهرة والدلتا","أهلًا بيك","إزيّك؟ عامل إيه؟","متشكّر","مع السلامة","أوي","جدًّا","أشهر لهجة عربية بفضل السينما والمسلسلات."],
+["الصعيدية","صعيد مصر","أهلًا بيك يا بوي","إزيّك يا ولد عمّي؟","شكرًا","مع السلامة","دلوق","الآن","تقلب القاف جيمًا: «جال» أي قال."],
+["الإسكندرانية","الإسكندرية","أهلًا بيك","إزيّك؟ عامل إيه؟","متشكّر","سلام","مشروع","الحافلة الصغيرة (الميكروباص)","يتكلم أهلها بصيغة الجمع عن أنفسهم: «إحنا رايحين» ولو كانوا وحدهم."]]},
+{name:"سوريا",flag:"🇸🇾",region:"الشام",dialects:[
+["الشامية","دمشق","أهلين","كيفك؟ شو أخبارك؟","يسلمو","الله معك","كتير","كثير","رقيقة وموسيقية، و«يسلمو» شكرها الأشهر."],
+["الحلبية","حلب والشمال","أهلين وسهلين","اشلونك؟","يسلمو","الله معك","أشو","ماذا؟","أقدم لهجات الشام، وفيها «أشو» و«هيك» بنكهة خاصة."],
+["الساحلية","اللاذقية وطرطوس","أهلين","كيفك؟","يسلمو إيديك","الله معك","هلّق","الآن","تُمدّ فيها الحروف وتُرقّق القاف في مدن الساحل."]]},
+{name:"لبنان",flag:"🇱🇧",region:"الشام",dialects:[
+["البيروتية","بيروت","مرحبا","كيفك؟ شو الأخبار؟","مرسي","باي","كتير","كثير","تمزج الفرنسية والإنجليزية بالعربية بلا تكلّف."],
+["الشمالية","طرابلس والشمال","أهلًا","كيفك؟","شكرًا","الله معك","هلّق","الآن","أقرب للفصحى من بيروت، وقافها أوضح."],
+["الجنوبية","الجنوب والبقاع","مرحبا","كيفك؟ شو أخبارك؟","يسلمو","الله معك","بدّي","أريد","دافئة وبطيئة الإيقاع مقارنة بالعاصمة."]]},
+{name:"الأردن",flag:"🇯🇴",region:"الشام",dialects:[
+["العمّانية","عمّان","أهلين","كيفك؟ شو أخبارك؟","يسلمو","الله معك","هسّا","الآن","خليط شامي أردني، وهي لهجة العاصمة اليومية."],
+["البدوية","البادية والجنوب","يا هلا","وشلونك؟ علومك؟","مشكور","في أمان الله","واجد","كثير","قريبة من لهجات الجزيرة، و«علومك» سؤالها عن الحال."],
+["الإربدية","إربد والشمال","أهلين","تشيفك؟","يسلمو","الله معك","تشيف","كيف — تُقلب الكاف تش","في الشمال تُنطق الكاف «تش»: «تشيف حالك؟»."]]},
+{name:"فلسطين",flag:"🇵🇸",region:"الشام",dialects:[
+["المقدسية","القدس والوسط","مرحبا","كيفك؟ شو أخبارك؟","يسلمو","الله معك","بدّي","أريد","شامية رقيقة، قافها همزة في المدن."],
+["الغزّاوية","غزة","أهلًا","كيفك؟ إيش أخبارك؟","شكرًا","مع السلامة","إيش","ماذا؟","فيها نَفَس مصري واضح لقرب غزة من مصر."],
+["الخليلية","الخليل والجنوب","مرحبا","كيفك؟","يسلمو","الله معك","هسّا","الآن","تقلب القاف كافًا: «كال» أي قال."]]},
+{name:"الكويت",flag:"🇰🇼",region:"الخليج",dialects:[
+["الحضرية","مدينة الكويت","هلا والله","شلونك؟","مشكور","مع السلامة","وايد","كثير","لهجة أهل البحر والتجارة قديمًا، سريعة وخفيفة."],
+["البدوية","البادية","يا هلا","شلونك؟ علومك؟","مشكور","في أمان الله","چذي","هكذا","أقرب لنجد، وفيها «چذي» و«چم» أي كم."],
+["الساحلية","فيلكا والساحل","هلا بيك","شلونك؟","مشكور","الله ويّاك","خوش","جيّد / حلو","فيها كلمات من تراث الغوص والسفن."]]},
+{name:"قطر",flag:"🇶🇦",region:"الخليج",dialects:[
+["الحضرية","الدوحة","هلا والله","شحالك؟","مشكور","مع السلامة","وايد","كثير","خليجية واضحة، وسؤالها الأشهر «شحالك؟»."],
+["البدوية","البادية","يا مرحبا","وشلونك؟ علومك؟","بيّض الله وجهك","في أمان الله","علومك","ما أخبارك؟","ترحيبها طويل وكرمها جزء من الكلام."],
+["الشمالية","الخور والشمال","هلا","شحالك؟","مشكور","الله ويّاك","چذي","هكذا","لهجة مدن الصيد والغوص شمالًا."]]},
+{name:"البحرين",flag:"🇧🇭",region:"الخليج",dialects:[
+["المنامية","المنامة","هلا والله","شلونك؟","مشكور","مع السلامة","وايد","كثير","خليجية حضرية قريبة من الكويت وقطر."],
+["المحرّقية","المحرّق","هلا بيك","شخبارك؟","مشكور","الله ويّاك","چذي","هكذا","لهجة العاصمة القديمة وأهل الغوص."],
+["القروية","قرى البحرين","هلا","شلونك؟","مشكور","مع السلامة","ويش","ماذا؟ — «ويش حالك؟»","لها نطقها الخاص وكلمات لا تسمعها في المنامة."]]},
+{name:"عُمان",flag:"🇴🇲",region:"الخليج",dialects:[
+["المسقطية","مسقط والساحل","هلا والله","شخبارك؟","مشكور","مع السلامة","زين","جيّد","هادئة وواضحة، و«زين» كلمتها الأشهر."],
+["الظفارية","صلالة وظفار","مرحبًا","كيفك؟","شكرًا","مع السلامة","توّ","الآن / للتوّ","في ظفار تُسمع أيضًا لغات محلية قديمة إلى جانب العربية."],
+["الداخلية","نزوى والداخلية","هلا بيك","كيف حالك؟ علومك؟","مشكور","في أمان الله","أبغي","أريد","قريبة من الفصحى في كثير من كلماتها."]]},
+{name:"الإمارات",flag:"🇦🇪",region:"الخليج",dialects:[
+["الحضرية","دبي وأبوظبي","هلا والله","شحالك؟","مشكور","مع السلامة","وايد","كثير","خليجية سريعة، و«شحالك» تحيتها اليومية."],
+["البدوية","البادية والعين","يا مرحبا","وشحالك؟ علومك؟","بيّض الله وجهك","في أمان الله","هيه","نعم","لهجة أهل الصحراء والإبل، أصيلة ومختصرة."],
+["الشمالية","رأس الخيمة والفجيرة","هلا","شحالك؟","مشكور","الله ويّاك","چذي","هكذا","فيها أثر من لهجات الجبال والساحل الشرقي."]]},
+{name:"اليمن",flag:"🇾🇪",region:"العراق واليمن",dialects:[
+["الصنعانية","صنعاء والشمال","أهلًا وسهلًا","كيف حالك؟","شكرًا","مع السلامة","مابش","لا يوجد","من أقرب اللهجات للفصحى، وكلماتها قديمة الأصل."],
+["العدنية","عدن والجنوب","أهلًا بيك","كيفك؟ إيش أخبارك؟","شكرًا","مع السلامة","دحين","الآن","خفيفة وساحلية، وفيها «إيش» و«دحين»."],
+["الحضرمية","حضرموت والمكلا","مرحبًا","كيف حالك؟","مشكور","في أمان الله","بغيت","أريد","لهجة وادي حضرموت وساحله، هادئة النطق."]]},
+{name:"السودان",flag:"🇸🇩",region:"مصر والسودان",dialects:[
+["الخرطومية","الخرطوم والوسط","أهلًا بيك","كيفك؟ أخبارك شنو؟","شكرًا","مع السلامة","سمح","جميل / جيّد","واضحة وبطيئة، و«شنو» فيها بدل «ماذا»."],
+["الدارفورية","دارفور والغرب","مرحبًا","كيف حالك؟","شكرًا","مع السلامة","شنو","ماذا؟","تتأثر بلغات المنطقة، والعربية فيها لغة التواصل."],
+["الشرقية","كسلا وبورتسودان","أهلًا","كيفك؟","شكرًا","الله معاك","هسّي","الآن","في الشرق تسمع البجا والتغراي إلى جانب العربية."]]},
+{name:"ليبيا",flag:"🇱🇾",region:"المغرب العربي",dialects:[
+["الطرابلسية","طرابلس والغرب","أهلًا بيك","شن حالك؟","بارك الله فيك","مع السلامة","هلبا","كثير","مغاربية خفيفة، و«هلبا» كلمتها الأشهر."],
+["البنغازية","بنغازي والشرق","مرحبًا","شن أخبارك؟","شكرًا","مع السلامة","واجد","كثير","شرق ليبيا أقرب لمصر والجزيرة في كلماته."],
+["الجنوبية","سبها وفزّان","أهلًا","كيف حالك؟","شكرًا","في أمان الله","توّا","الآن","في الجنوب تمتزج العربية بلهجات الصحراء."]]},
+{name:"تونس",flag:"🇹🇳",region:"المغرب العربي",dialects:[
+["العاصمية","تونس العاصمة","عسلامة","لاباس؟ شنية أحوالك؟","يعيّشك","بالسلامة","برشا","كثير","«عسلامة» تحيتها، و«يعيّشك» شكرها الأشهر."],
+["الساحلية","سوسة وصفاقس","عسلامة","لاباس عليك؟","يعيّشك","بسلامة","توّا","الآن","سريعة الإيقاع، ولكل مدينة ساحلية نغمتها."],
+["الجنوبية","قابس ومدنين","عسلامة","لاباس؟","بارك الله فيك","بالسلامة","شنوّة","ماذا؟","أقرب لليبيا كلما اتجهت جنوبًا."]]},
+{name:"الجزائر",flag:"🇩🇿",region:"المغرب العربي",dialects:[
+["العاصمية","الجزائر العاصمة","سلام","واش راك؟ لاباس؟","صحّيت","بالسلامة","بزّاف","كثير","«واش راك» سؤالها الأشهر، وفيها فرنسية كثيرة."],
+["الوهرانية","وهران والغرب","سلام عليكم","كيراك؟","صحّيت","مع السلامة","غاية","جيّد جدًّا","لهجة الراي، و«كيراك» تعني كيف حالك."],
+["القسنطينية","قسنطينة والشرق","سلام","واش راك؟","صحّيت","بالسلامة","برك","فقط — «غير برك»","شرق الجزائر أقرب لتونس في نطقه."]]},
+{name:"المغرب",flag:"🇲🇦",region:"المغرب العربي",dialects:[
+["الكازاوية","الدار البيضاء","سلام","لاباس؟ كيداير؟","شكرًا","بالسلامة","بزّاف","كثير","الدارجة الأشهر، سريعة ومختصرة الحروف."],
+["الشمالية","طنجة وتطوان","سلام","لاباس؟ كيف عامل؟","شكرًا","بالسلامة","دابا","الآن","شمال المغرب أقرب للأندلس في كلماته ونطقه."],
+["المراكشية","مراكش والجنوب","سلام","لاباس عليك؟","شكرًا","بالسلامة","واخّا","حسنًا / موافق","دافئة وممدودة الحروف، و«واخّا» جوابها لكل شيء."]]},
+{name:"موريتانيا",flag:"🇲🇷",region:"المغرب العربي",dialects:[
+["الحسّانية","نواكشوط","السلام عليكم","شحالك؟ لاباس؟","شكرًا","مع السلامة","ياسر","كثير","الحسّانية لهجة الصحراء الكبرى، غنية بالشعر."],
+["الشرقية","النعمة والحوض","مرحبًا","شطاري؟","شكرًا","في أمان الله","زين","جيّد","«شطاري» تعني: ما الجديد؟"],
+["الشمالية","أطار وآدرار","أهلًا بيك","شحالك؟","بارك الله فيك","مع السلامة","ظرك","الآن","لهجة الواحات والقوافل شمالًا."]]},
+{name:"الصومال",flag:"🇸🇴",region:"القرن الأفريقي والقمر",dialects:[
+["البنادرية","مقديشو والساحل","السلام عليكم","كيف حالك؟","شكرًا","مع السلامة","أهلًا وسهلًا","ترحيب بالضيف","العربية لغة رسمية إلى جانب الصومالية، وحاضرة في التعليم والتجارة."],
+["الشمالية","هرجيسا","السلام عليكم","كيفك؟","شكرًا","مع السلامة","مرحبًا","أهلًا بك","في الشمال تسمع الصومالية أكثر، والعربية للتواصل الواسع."],
+["الجنوبية","كسمايو والجنوب","السلام عليكم","كيف حالك؟","شكرًا","في أمان الله","أهلًا بيك","مرحبًا بك","ساحل الجنوب يمزج العربية بالسواحيلية والصومالية."]]},
+{name:"جيبوتي",flag:"🇩🇯",region:"القرن الأفريقي والقمر",dialects:[
+["العاصمية","مدينة جيبوتي","السلام عليكم","كيف حالك؟","شكرًا","مع السلامة","أهلًا وسهلًا","ترحيب بالضيف","العربية رسمية إلى جانب الفرنسية، والعفارية والصومالية في الشارع."],
+["التاجورية","تاجورة","السلام عليكم","كيفك؟","شكرًا","مع السلامة","مرحبًا","أهلًا بك","مدينة ساحلية قديمة على خليج تاجورة."],
+["الجنوبية","علي صبيح","السلام عليكم","كيف حالك؟","شكرًا","في أمان الله","أهلًا بيك","مرحبًا بك","قرب الحدود الصومالية والإثيوبية تختلط اللغات."]]},
+{name:"جزر القمر",flag:"🇰🇲",region:"القرن الأفريقي والقمر",dialects:[
+["المورونية","موروني والقمر الكبرى","السلام عليكم","كيف حالك؟","شكرًا","مع السلامة","أهلًا وسهلًا","ترحيب بالضيف","العربية رسمية إلى جانب القمرية والفرنسية."],
+["الأنجوانية","أنجوان","السلام عليكم","كيفك؟","شكرًا","مع السلامة","مرحبًا","أهلًا بك","جزيرة العطور، وعربيتها في المساجد والمدارس."],
+["الموهيلية","موهيلي","السلام عليكم","كيف حالك؟","شكرًا","في أمان الله","أهلًا بيك","مرحبًا بك","أصغر الجزر، وأقربها لسواحل أفريقيا الشرقية."]]}
+];
+var $ = function(s){return document.querySelector(s);};
+var AR_NUM = "٠١٢٣٤٥٦٧٨٩";
+function arNum(n){return String(n).replace(/\d/g,function(d){return AR_NUM[d];});}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/[؟?]/g,""));
+    u.lang = "ar-SA"; u.rate = 0.85;
+    var voices = window.speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.indexOf("ar")===0){ u.voice = voices[i]; break; } }
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function copyText(text, btn){
+  function done(){ var old = btn.innerHTML; btn.classList.add("done"); btn.innerHTML = "نُسخت ✓"; setTimeout(function(){btn.innerHTML = old; btn.classList.remove("done");},1600); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+/* stats */
+var totalDialects = COUNTRIES.reduce(function(a,c){return a + c.dialects.length;},0);
+$("#stat-countries").textContent = arNum(COUNTRIES.length);
+$("#stat-dialects").textContent = arNum(totalDialects);
+$("#stat-phrases").textContent = arNum(totalDialects * 5);
+
+/* views */
+var tabs = document.querySelectorAll(".tab");
+function showView(name){
+  ["home","compare","quiz"].forEach(function(v){
+    $("#view-"+v).classList.toggle("hidden", v!==name);
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-pressed", t.dataset.view===name ? "true" : "false"); });
+  window.scrollTo({top:0});
+}
+tabs.forEach(function(t){ t.addEventListener("click", function(){ showView(t.dataset.view); }); });
+
+/* home: regions + grid */
+var activeRegion = "الكل";
+var chipsBox = $("#region-chips");
+REGIONS.forEach(function(r){
+  var b = document.createElement("button");
+  b.className = "chip"; b.textContent = r;
+  b.setAttribute("aria-pressed", r===activeRegion ? "true" : "false");
+  b.addEventListener("click", function(){
+    activeRegion = r;
+    chipsBox.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c===b ? "true" : "false"); });
+    renderGrid();
+  });
+  chipsBox.appendChild(b);
+});
+
+function countryMatches(c, q){
+  if(activeRegion!=="الكل" && c.region!==activeRegion) return false;
+  if(!q) return true;
+  if(c.name.indexOf(q)>-1) return true;
+  return c.dialects.some(function(d){ return d.join(" ").indexOf(q)>-1; });
+}
+function renderGrid(){
+  var q = $("#search").value.trim();
+  var grid = $("#country-grid");
+  var list = COUNTRIES.filter(function(c){ return countryMatches(c,q); });
+  if(!list.length){
+    grid.innerHTML = '<div class="empty">لا توجد نتيجة مطابقة. جرّب كلمة أخرى، مثل: مصر أو بغدادية أو وايد.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(c){
+    var i = COUNTRIES.indexOf(c);
+    return '<button class="country" data-country="'+i+'">'
+      + '<span class="flag" aria-hidden="true">'+c.flag+'</span>'
+      + '<span class="name">'+esc(c.name)+'</span>'
+      + '<span class="meta">'+arNum(c.dialects.length)+' لهجات · '+esc(c.region)+'</span>'
+      + '<span class="sample">«'+esc(c.dialects[0][3])+'»</span>'
+      + '</button>';
+  }).join("");
+  grid.querySelectorAll("[data-country]").forEach(function(b){
+    b.addEventListener("click", function(){ openCountry(+b.dataset.country); });
+  });
+}
+$("#search").addEventListener("input", renderGrid);
+renderGrid();
+
+/* phrase of the day */
+(function(){
+  var flat = [];
+  COUNTRIES.forEach(function(c){ c.dialects.forEach(function(d){ flat.push({c:c,d:d}); }); });
+  var day = Math.floor(Date.now()/86400000);
+  var pick = flat[day % flat.length];
+  $("#potd").innerHTML =
+    '<div><div class="lbl">كلمة اليوم · '+esc(pick.c.flag+" "+pick.c.name)+" — اللهجة "+esc(pick.d[0])+'</div>'
+    + '<div class="big">«'+esc(pick.d[6])+'»</div>'
+    + '<div class="sub">معناها: '+esc(pick.d[7])+'</div></div>'
+    + '<button class="act primary" id="potd-speak">'+SPK+' اسمعها</button>';
+  $("#potd-speak").addEventListener("click", function(){ speak(pick.d[6]); });
+})();
+
+/* country + dialect detail */
+function openCountry(i){
+  var c = COUNTRIES[i];
+  $("#home-main").classList.add("hidden");
+  var box = $("#home-detail");
+  box.classList.remove("hidden");
+  box.innerHTML =
+    '<button class="back" id="back-home">→ كل البلدان</button>'
+    + '<div class="detail-head"><span class="flag" aria-hidden="true">'+c.flag+'</span>'
+    + '<div><h2>'+esc(c.name)+'</h2><p>'+arNum(c.dialects.length)+' لهجات · '+esc(c.region)+' — اختر منطقة</p></div></div>'
+    + '<div class="dialects">'
+    + c.dialects.map(function(d,j){
+        return '<button class="dialect" data-dialect="'+j+'">'
+          + '<span class="dname">اللهجة '+esc(d[0])+'</span>'
+          + '<span class="area">'+esc(d[1])+'</span>'
+          + '<span class="note">'+esc(d[8])+'</span>'
+          + '<span class="go">تعلّم عباراتها ←</span></button>';
+      }).join("")
+    + '</div>';
+  $("#back-home").addEventListener("click", backHome);
+  box.querySelectorAll("[data-dialect]").forEach(function(b){
+    b.addEventListener("click", function(){ openDialect(i, +b.dataset.dialect); });
+  });
+  window.scrollTo({top:0});
+}
+function backHome(){
+  $("#home-detail").classList.add("hidden");
+  $("#home-main").classList.remove("hidden");
+  window.scrollTo({top:0});
+}
+function openDialect(ci, di){
+  var c = COUNTRIES[ci], d = c.dialects[di];
+  var box = $("#home-detail");
+  box.innerHTML =
+    '<button class="back" id="back-country">→ لهجات '+esc(c.name)+'</button>'
+    + '<div class="detail-head"><span class="flag" aria-hidden="true">'+c.flag+'</span>'
+    + '<div><h2>اللهجة '+esc(d[0])+'</h2><p>'+esc(c.name)+' · '+esc(d[1])+'</p></div></div>'
+    + '<p class="lead">'+esc(d[8])+'</p>'
+    + '<div class="phrases">'
+    + PHRASE_KINDS.map(function(k,idx){
+        var special = k.key===6;
+        var mean = special ? "معناها: "+d[7] : "بالفصحى: "+k.meaning;
+        return '<div class="phrase'+(special?" special":"")+'">'
+          + '<div class="kind">'+esc(k.label)+'</div>'
+          + '<div class="text">'+esc(d[k.key])+'</div>'
+          + '<div class="mean">'+esc(mean)+'</div>'
+          + '<div class="actions">'
+          + '<button class="act primary" data-speak="'+idx+'">'+SPK+' اسمعها</button>'
+          + '<button class="act" data-copy="'+idx+'">'+COPY+' انسخها</button>'
+          + '</div></div>';
+      }).join("")
+    + '</div>';
+  $("#back-country").addEventListener("click", function(){ openCountry(ci); });
+  box.querySelectorAll("[data-speak]").forEach(function(b){
+    b.addEventListener("click", function(){ speak(d[PHRASE_KINDS[+b.dataset.speak].key]); });
+  });
+  box.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){ copyText(d[PHRASE_KINDS[+b.dataset.copy].key], b); });
+  });
+  window.scrollTo({top:0});
+}
+
+/* compare */
+var compareKind = 1; /* index into PHRASE_KINDS: how are you */
+var cmpChips = $("#compare-chips");
+PHRASE_KINDS.forEach(function(k,idx){
+  var b = document.createElement("button");
+  b.className = "chip";
+  b.textContent = k.key===6 ? k.label : k.meaning;
+  b.setAttribute("aria-pressed", idx===compareKind ? "true" : "false");
+  b.addEventListener("click", function(){
+    compareKind = idx;
+    cmpChips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c===b ? "true" : "false"); });
+    renderCompare();
+  });
+  cmpChips.appendChild(b);
+});
+function renderCompare(){
+  var k = PHRASE_KINDS[compareKind];
+  $("#compare-list").innerHTML = COUNTRIES.map(function(c){
+    var d = c.dialects[0];
+    var extra = k.key===6 ? " · "+esc(d[7]) : "";
+    return '<button class="cmp" data-text="'+esc(d[k.key])+'" aria-label="اسمع: '+esc(d[k.key])+' في '+esc(c.name)+'">'
+      + '<span class="flag" aria-hidden="true">'+c.flag+'</span>'
+      + '<span><span class="cname">'+esc(c.name)+" · "+esc(d[0])+extra+'</span><br>'
+      + '<span class="ctext">'+esc(d[k.key])+'</span></span>'
+      + '<span class="spk">'+SPK+'</span></button>';
+  }).join("");
+  $("#compare-list").querySelectorAll(".cmp").forEach(function(b){
+    b.addEventListener("click", function(){ speak(b.dataset.text); });
+  });
+}
+renderCompare();
+
+/* quiz */
+var quiz = null;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function newQuiz(){
+  var pool = [];
+  COUNTRIES.forEach(function(c){ c.dialects.forEach(function(d){ pool.push({c:c,d:d}); }); });
+  shuffle(pool);
+  var questions = pool.slice(0,5).map(function(item){
+    var wrong = shuffle(pool.filter(function(p){ return p.d[7]!==item.d[7]; })).slice(0,3)
+      .map(function(p){ return p.d[7]; });
+    return {item:item, options:shuffle([item.d[7]].concat(wrong)), answer:item.d[7]};
+  });
+  quiz = {questions:questions, at:0, score:0, answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  var box = $("#quiz-card");
+  if(quiz.at >= quiz.questions.length){
+    var msg = quiz.score===5 ? "ممتاز! تعرف لهجات العرب جيدًا."
+      : quiz.score>=3 ? "أحسنت! بقي القليل لتصبح خبير لهجات."
+      : "بداية طيبة — تصفّح البلدان وارجع جرّب مرة أخرى.";
+    box.innerHTML = '<div class="result"><div class="big">'+arNum(quiz.score)+" / "+arNum(quiz.questions.length)+'</div>'
+      + '<p>'+msg+'</p><button class="big-btn" id="quiz-again">العب مرة أخرى</button></div>';
+    $("#quiz-again").addEventListener("click", newQuiz);
+    return;
+  }
+  var q = quiz.questions[quiz.at];
+  box.innerHTML =
+    '<div class="progress"><i style="width:'+(quiz.at/quiz.questions.length*100)+'%"></i></div>'
+    + '<p class="quiz-q">السؤال '+arNum(quiz.at+1)+" من "+arNum(quiz.questions.length)
+    + ' — ما معنى هذه الكلمة في اللهجة '+esc(q.item.d[0])+' ('+esc(q.item.c.name)+')؟</p>'
+    + '<p class="quiz-word">«'+esc(q.item.d[6])+'»</p>'
+    + '<div class="opts">'
+    + q.options.map(function(o){ return '<button class="opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>'; }).join("")
+    + '</div>'
+    + '<div class="quiz-foot"><span class="score">نتيجتك حتى الآن: '+arNum(quiz.score)+'</span>'
+    + '<span id="quiz-next"></span></div>';
+  box.querySelectorAll(".opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(quiz.answered) return;
+      quiz.answered = true;
+      var right = b.dataset.opt === q.answer;
+      if(right) quiz.score++;
+      box.querySelectorAll(".opt").forEach(function(o){
+        o.disabled = true;
+        if(o.dataset.opt===q.answer) o.classList.add("right");
+        else if(o===b) o.classList.add("wrong");
+      });
+      speak(q.item.d[6]);
+      var next = document.createElement("button");
+      next.className = "big-btn";
+      next.textContent = quiz.at===quiz.questions.length-1 ? "شاهد النتيجة" : "السؤال التالي ←";
+      next.addEventListener("click", function(){ quiz.at++; quiz.answered=false; renderQuiz(); });
+      $("#quiz-next").appendChild(next);
+      box.querySelector(".score").textContent = "نتيجتك حتى الآن: " + arNum(quiz.score);
+    });
+  });
+}
+newQuiz();
+</script>
+</body>
+</html>
